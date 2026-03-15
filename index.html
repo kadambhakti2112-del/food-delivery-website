@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Homemade Food Delivery</title>
+
+<style>
+
+body{
+font-family:Arial;
+background:#f2f2f2;
+text-align:center;
+}
+
+header{
+background:#ff7043;
+color:white;
+padding:15px;
+font-size:24px;
+}
+
+.container{
+background:white;
+width:90%;
+max-width:500px;
+margin:auto;
+padding:20px;
+margin-top:20px;
+border-radius:10px;
+}
+
+input,textarea,select{
+width:100%;
+padding:8px;
+margin:8px 0;
+}
+
+button{
+background:green;
+color:white;
+padding:10px;
+border:none;
+width:100%;
+}
+
+table{
+margin:auto;
+border-collapse:collapse;
+margin-top:20px;
+}
+
+td,th{
+border:1px solid gray;
+padding:10px;
+}
+
+</style>
+
+</head>
+
+<body>
+
+<header>
+Homemade Food Delivery Service
+</header>
+
+<div class="container">
+
+<h2>Food Menu</h2>
+
+<p>Veg Thali - ₹120</p>
+<p>Paneer Curry + Roti - ₹150</p>
+<p>Dal Rice - ₹100</p>
+<p>Veg Biryani - ₹130</p>
+
+</div>
+
+
+<div class="container">
+
+<h2>Customer Feedback</h2>
+
+<form onsubmit="saveFeedback(); return false;">
+
+<input type="text" id="name" placeholder="Your Name" required>
+
+<input type="text" id="food" placeholder="Food Item">
+
+<select id="rating">
+<option>1 Star</option>
+<option>2 Star</option>
+<option>3 Star</option>
+<option>4 Star</option>
+<option>5 Star</option>
+</select>
+
+<textarea id="comment" placeholder="Write your feedback"></textarea>
+
+<button type="submit">Submit Feedback</button>
+
+</form>
+
+<p id="msg"></p>
+
+</div>
+
+
+<div class="container">
+
+<h2>Admin Feedback Panel</h2>
+
+<table id="table">
+
+<tr>
+<th>Name</th>
+<th>Food</th>
+<th>Rating</th>
+<th>Comment</th>
+</tr>
+
+</table>
+
+</div>
+
+
+<script>
+
+function saveFeedback(){
+
+let name=document.getElementById("name").value;
+let food=document.getElementById("food").value;
+let rating=document.getElementById("rating").value;
+let comment=document.getElementById("comment").value;
+
+let feedback={name,food,rating,comment};
+
+let data=JSON.parse(localStorage.getItem("feedback"))||[];
+
+data.push(feedback);
+
+localStorage.setItem("feedback",JSON.stringify(data));
+
+document.getElementById("msg").innerHTML="Feedback Submitted";
+
+showFeedback();
+
+}
+
+
+function showFeedback(){
+
+let data=JSON.parse(localStorage.getItem("feedback"))||[];
+
+let table=document.getElementById("table");
+
+table.innerHTML=`
+<tr>
+<th>Name</th>
+<th>Food</th>
+<th>Rating</th>
+<th>Comment</th>
+</tr>
+`;
+
+data.forEach(function(f){
+
+let row=table.insertRow();
+
+row.insertCell(0).innerHTML=f.name;
+row.insertCell(1).innerHTML=f.food;
+row.insertCell(2).innerHTML=f.rating;
+row.insertCell(3).innerHTML=f.comment;
+
+});
+
+}
+
+showFeedback();
+
+</script>
+
+</body>
+</html>
